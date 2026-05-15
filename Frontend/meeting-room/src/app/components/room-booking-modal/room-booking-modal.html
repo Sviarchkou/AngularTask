@@ -1,0 +1,91 @@
+<div class="mat-dialog">
+  <mat-dialog-content class="mat-dialog-content-block">
+
+    <div class="room-schedule">
+      <h3>Current Schedule</h3>
+
+      <table class="schedule-table">
+        <thead>
+        <tr>
+          <th><strong>Date</strong></th>
+          <th><strong>Time</strong></th>
+          <th><strong>User</strong></th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (booking of sortedBookings; track booking.id) {
+            <tr class="schedule-row">
+              <td class="date-slot">
+                {{ booking.startDateTime | date: 'dd.MM.yyyy' }}
+              </td>
+              <td class="time-slot">
+                {{ booking.startDateTime | date: 'HH:mm' }}-{{ booking.endDateTime | date: 'HH:mm' }}
+              </td>
+              <td class="user-name">
+                {{ booking.firstname }} {{ booking.lastname }}
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="schedule-empty-cell">
+                No active bookings for the selected period.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="room-booking-modal">
+      <div>
+        <h2 style="text-align: center">Booking Room: {{ room?.name }}</h2>
+        <p style="text-align: center">Capacity: {{ room?.capacity }}</p>
+      </div>
+
+      <form class="room-booking-modal-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <label>Firstname <input formControlName="firstname" type="text" placeholder="Enter firstname"></label>
+
+        <label>Lastname
+          <input formControlName="lastname" type="text" placeholder="Enter lastname">
+        </label>
+
+        <div class="room-booking-modal-date">
+          <div class="date-row">
+            <label>Start
+              <input type="date" formControlName="startDate">
+              <input type="time" formControlName="startTime" step="900">
+            </label>
+          </div>
+
+          <div class="date-row">
+            <label>End
+              <input type="date" formControlName="endDate">
+              <input type="time" formControlName="endTime" step="900">
+            </label>
+          </div>
+        </div>
+
+        @if (form.touched && form.errors) {
+          <div class="error-container">
+            @if (form.touched && form.errors) {
+              @if (form.errors['startInPast']) {
+                <p>Start time cannot be in the past.</p>
+              }
+              @if (form.errors['endBeforeStart']) {
+                <p>End time must be after start time.</p>
+              }
+              @if (form.errors['tooFarInFuture']) {
+                <p>Bookings are restricted to the next 3 days.</p>
+              }
+            }
+          </div>
+        }
+      </form>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn-light" (click)="close()">Cancel</button>
+    <button class="btn" (click)="onSubmit()" [disabled]="form.invalid">Submit</button>
+  </mat-dialog-actions>
+</div>

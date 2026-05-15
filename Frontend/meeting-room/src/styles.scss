@@ -1,0 +1,49 @@
+@use '@angular/material' as mat;
+
+:root {
+  --dark-color: #000000;
+  --light-color: #ffffff;
+  --pale-color: #dfdfdf;
+  --success-color: #22ff25ff;
+  --danger-color: #ff1637;
+  --pale-success-color: #5dcc5e;
+  --rect-border-radius: 5px;
+}
+
+body {
+  background: var(--dark-color);
+  color: var(--light-color);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.btn {
+  border: 2px solid var(--success-color);
+  border-radius: var(--rect-border-radius);
+  background: var(--success-color);
+  color: var(--dark-color);
+  padding: 10px 20px;
+}
+
+.btn:hover {
+  color: var(--success-color);
+  background: var(--dark-color);
+  border: 2px solid var(--light-color);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+.btn-light {
+  border: 2px solid var(--light-color);
+  border-radius: var(--rect-border-radius);
+  background: var(--light-color);
+  color: var(--dark-color);
+  padding: 10px 20px;
+}
+
+.btn-light:hover {
+  background: var(--pale-color);
+  border: 2px solid var(--dark-color);
+}
+

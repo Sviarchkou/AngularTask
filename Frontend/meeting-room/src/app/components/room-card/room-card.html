@@ -1,0 +1,17 @@
+@if (room) {
+  <div class="profile-card">
+    <div>
+      <div class="profile-card--name">
+        {{ room.name }}
+      </div>
+      <div class="profile-card--capacity">
+        Capacity: {{ room.capacity }}
+      </div>
+    </div>
+    <div class="profile-card--action-buttons">
+      <button class="btn" (click)="openBookingModal()">Book</button>
+    </div>
+  </div>
+} @else {
+  :(
+}

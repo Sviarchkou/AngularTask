@@ -1,0 +1,9 @@
+<H1>Meeting Room Booking</H1>
+
+<div class="app-meeting-room-list">
+  @for (room of (meetingRooms$ | async); track room) {
+    <app-room-card [room]="room"></app-room-card>
+  }
+
+</div>
+

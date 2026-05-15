@@ -1,0 +1,141 @@
+.room-booking-modal {
+  display: flex;
+  flex-direction: column;
+  //width: 100%;
+}
+
+.mat-dialog-content-block {
+  display: flex;
+  flex-direction: row;
+  //justify-content: space-evenly;
+  color: var(--light-color);
+}
+
+
+mat-dialog-actions {
+  gap: 12px;
+}
+
+.mat-dialog {
+  background: var(--dark-color);
+  border-radius: var(--rect-border-radius);
+  border: 3px solid var(--light-color);
+}
+
+.room-booking-modal-form {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 36px;
+}
+
+.room-booking-modal-form label {
+  display: flex;
+  flex-direction: column;
+  padding: 3px 4px;
+  margin-bottom: 10px;
+}
+
+.room-booking-modal-date {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
+.error-container {
+  color: var(--danger-color);
+  font-size: small;
+  padding-left: 10px;
+  margin-top: -20px;
+}
+
+.room-booking-modal-form input {
+  border: none;
+  border-radius: var(--rect-border-radius);
+  color: var(--dark-color);
+  padding: 10px 10px;
+  margin-top: 5px;
+}
+
+
+.room-schedule {
+  margin-top: 20px;
+
+  h3 {
+    font-size: 1.2rem;
+    color: var(--light-color);
+    margin-bottom: 16px;
+    border-left: 4px solid var(--success-color);
+    padding-left: 10px;
+  }
+
+
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--light-color);
+    border-radius: var(--rect-border-radius);
+    overflow: hidden;
+
+    th {
+      background-color: var(--light-color);
+      color: #666;
+      font-weight: 600;
+      text-align: left;
+      padding: 6px 8px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .schedule-row {
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #f9faff;
+      }
+
+      &:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+      }
+    }
+
+    td {
+      padding: 3px 8px;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .date-slot {
+      font-weight: 500;
+      color: #555;
+      white-space: nowrap;
+      width: 100px;
+    }
+
+    .time-slot {
+      color: #3f51b5;
+      font-weight: 500;
+      white-space: nowrap;
+      width: 100px;
+      //width: 40%;
+    }
+
+    .user-name {
+      font-weight: 400;
+      color: #2c3e50;
+      width: 200px;
+    }
+  }
+
+  .schedule-empty {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    background: #fafafa;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+}

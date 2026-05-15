@@ -1,0 +1,6 @@
+.app-meeting-room-list {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  grid-gap: 10px;
+  padding: 0 10%;
+}

@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: ./MeetingRoom
+      dockerfile: Dockerfile
+    image: meeting_room_backend:latest
+    container_name: backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://meeting_room_db:5432/meeting_room_db
+      DB_USERNAME: username
+      DB_PASSWORD: password
+    restart: unless-stopped
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: ./Frontend/meeting-room
+      dockerfile: Dockerfile
+    image: meeting_room_frontend:latest
+    container_name: frontend
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+
+
+  postgres:
+    image: postgres:17
+    container_name: meeting_room_db
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=meeting_room_db
+      - POSTGRES_USER=username
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
